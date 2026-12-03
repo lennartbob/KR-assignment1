@@ -1,11 +1,11 @@
-# SafeSlice restaurant menu migration plan
+# DietProof restaurant menu migration plan
 
-SafeSlice will answer **Can this customer eat this dish under their recorded dietary restrictions?** The menu expands from pizza to a mixed restaurant menu. The same ingredient chains, restriction rules, six CSV tables, and competency questions will drive the OWL and Datalog implementations. The team will approve the dish list and recipe facts at the next meeting.
+DietProof will answer **Can this customer eat this dish under their recorded dietary restrictions?** The menu expands from pizza to a mixed restaurant menu. The same ingredient chains, restriction rules, six CSV tables, and competency questions will drive the OWL and Datalog implementations. The team will approve the dish list and recipe facts at the next meeting.
 
 ## Starting point
 
 - [Local ontology](code.rdf) contains the 67 named classes migrated from WebProtégé revision 229, with labels and subclass links. Its property declarations, menu and customer individuals, and compliance axioms still need to be implemented. The repository also has no Nemo rules file yet.
-- [Sai’s project pack](SafeSlice_pack/) contains the original design, 14 competency questions, and sample data. Use the [terminology draft](SafeSlice_pack/tex_sources/01_terms.tex), [competency questions](SafeSlice_pack/tex_sources/03_competency_questions.tex), and [implementation draft](SafeSlice_pack/tex_sources/04_data_and_implementation.tex) alongside the [project notes](SafeSlice_pack/docs/SafeSlice_KR_notes.docx). The original pack is the baseline for the migration.
+- [Sai’s project pack](DietProof_pack/) contains the original design, 14 competency questions, and sample data. Use the [terminology draft](DietProof_pack/tex_sources/01_terms.tex), [competency questions](DietProof_pack/tex_sources/03_competency_questions.tex), and [implementation draft](DietProof_pack/tex_sources/04_data_and_implementation.tex) alongside the [project notes](DietProof_pack/docs/DietProof_KR_notes.docx). The original pack is the baseline for the migration.
 - The [shared Overleaf project](https://www.overleaf.com/project/6aec3cf8758328692b26d0c2) currently has a starter `main.tex`. Use it for the report. Keep the data, ontology, and rule code in Git and cite the tested commit in the report.
 
 ## Proposed menu for the next meeting

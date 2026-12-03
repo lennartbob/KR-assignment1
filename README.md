@@ -1,11 +1,11 @@
-# SafeSlice
+# DietProof
 
-SafeSlice compares OWL 2 DL and Datalog on a restaurant menu with 16 dishes. Both implementations derive ingredient chains and check the recorded restrictions for the same customer profiles.
+DietProof compares OWL 2 DL and Datalog on a restaurant menu with 16 dishes. Both implementations derive ingredient chains and check the recorded restrictions for the same customer profiles.
 
 - [data](data) holds the eleven shared CSVs. Edit recipe and restriction facts here. `ingredient_types.csv`, `type_hierarchy.csv` and `type_categories.csv` define the ingredient taxonomy, `dish_types.csv` gives each dish its type, and `dish_calories.csv` gives each menu dish an illustrative energy value.
 - [code.rdf](code.rdf) is the generated ontology to open in desktop Protégé. Select HermiT under **Reasoner** and start it. In **DL Query**, try `MenuDish and VeganDish`, `MenuDish and NutFreeDish`, or `MenuDish and (contains value Milk)`. Select **Instances** to see menu entries.
-- [datalog/safeslice.rls](datalog/safeslice.rls) is the Nemo program. The predicate `containsIngredient` corresponds to OWL's `contains`.
-- [report/main.tex](report/main.tex) records the results for all 14 competency questions. [SafeSlice_pack](SafeSlice_pack) contains the original project materials, and [ontology](ontology) preserves the imported WebProtégé baseline.
+- [datalog/dietproof.rls](datalog/dietproof.rls) is the Nemo program. The predicate `containsIngredient` corresponds to OWL's `contains`.
+- [report/main.tex](report/main.tex) records the results for all 14 competency questions. [DietProof_pack](DietProof_pack) contains the original project materials, and [ontology](ontology) preserves the imported WebProtégé baseline.
 
 ## Reproduce the comparison
 
@@ -16,7 +16,7 @@ python tools/build_ontology.py
 python tools/build_ontology.py --check
 python tools/verify_owl.py 'C:/path/to/Protege-5.6.9' build/owl
 Push-Location datalog
-nmo.exe --overwrite-results --export-dir ../build/nemo safeslice.rls
+nmo.exe --overwrite-results --export-dir ../build/nemo dietproof.rls
 Pop-Location
 python tools/compare_results.py build/owl build/nemo
 ```

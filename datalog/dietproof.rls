@@ -68,6 +68,52 @@ safeForEveryRestriction(?dish) :- menuDish(?dish), category(?dish, CompleteRecip
 % LightDish: a menu dish with at most 600 kcal. The same number is in tools/build_ontology.py.
 lightDish(?dish) :- menuDish(?dish), calories(?dish, ?kcal), ?kcal <= 600 .
 
+% Rules for the competency questions CQ1, CQ3, CQ8 and CQ9 of the report.
+% A hidden ingredient is contained in a dish but not listed on the menu for that dish.
+hiddenIngredient(?dish, ?ingredient) :- containsIngredient(?dish, ?ingredient), ~directIngredient(?dish, ?ingredient) .
+% CQ1: animal-sourced ingredients that the menu does not show.
+hiddenAnimalIngredient(?dish, ?ingredient) :-
+    menuDish(?dish), hiddenIngredient(?dish, ?ingredient), instanceOf(?ingredient, AnimalSourcedIngredient) .
+% CQ3: gluten, split into listed and hidden gluten (a dish with both appears in both relations).
+glutenIn(?dish, ?ingredient) :- menuDish(?dish), violation(?dish, GlutenIntolerance, ?ingredient) .
+hiddenGluten(?dish, ?ingredient) :- glutenIn(?dish, ?ingredient), hiddenIngredient(?dish, ?ingredient) .
+% CQ8: a dish is vegetarian-blocked only because of hidden ingredients when it has a violation
+% through a hidden ingredient and no violation through a listed one (negation over a derived relation).
+hiddenViolation(?dish, ?restriction, ?ingredient) :-
+    violation(?dish, ?restriction, ?ingredient), hiddenIngredient(?dish, ?ingredient) .
+directViolation(?dish, ?restriction) :-
+    violation(?dish, ?restriction, ?ingredient), directIngredient(?dish, ?ingredient) .
+onlyHiddenVegetarianViolation(?dish, ?ingredient) :-
+    menuDish(?dish), hiddenViolation(?dish, VegetarianDiet, ?ingredient), ~directViolation(?dish, VegetarianDiet) .
+% CQ9: light dishes (at most 600 kcal) that a vegan guest can eat.
+lightVeganDish(?dish) :- lightDish(?dish), complies(?dish, VeganDiet) .
+
+% Explanation path: every ingredient on the way from the dish to the culprit of a violation.
+% An ingredient is a step if the dish contains it and it (transitively) contains the culprit.
+explanationStep(?dish, ?restriction, ?culprit, ?culprit) :- violation(?dish, ?restriction, ?culprit) .
+explanationStep(?dish, ?restriction, ?culprit, ?step) :-
+    violation(?dish, ?restriction, ?culprit), containsIngredient(?dish, ?step), hasComponent(?step, ?culprit) .
+
+% CQ7, general version: what if one ingredient were halal certified? A certified ingredient and
+% everything inside it is accepted, so the dish becomes halal if nothing forbidden is left in the
+% rest of the recipe. The result is one relation of (dish, ingredient to certify).
+% Only something a supplier can certify is a candidate: a listed ingredient or a prepared (composite) one,
+% not a raw component such as plain pork inside a broth.
+halalCandidate(?dish, ?ingredient) :-
+    explanationStep(?dish, HalalDiet, ?culprit, ?ingredient), directIngredient(?dish, ?ingredient) .
+halalCandidate(?dish, ?ingredient) :-
+    explanationStep(?dish, HalalDiet, ?culprit, ?ingredient), compositeIngredient(?ingredient) .
+% The rest of the recipe: listed ingredients other than the certified one, and their components
+% without passing through the certified ingredient (a recursive rule, like containsIngredient).
+restOfRecipe(?dish, ?cert, ?ingredient) :-
+    halalCandidate(?dish, ?cert), directIngredient(?dish, ?ingredient), ?ingredient != ?cert .
+restOfRecipe(?dish, ?cert, ?component) :-
+    restOfRecipe(?dish, ?cert, ?ingredient), madeFrom(?ingredient, ?component), ?component != ?cert .
+certificationLeavesOut(?dish, ?cert) :-
+    restOfRecipe(?dish, ?cert, ?ingredient), category(?ingredient, ?tag), forbids(HalalDiet, ?tag) .
+wouldBecomeHalalIf(?dish, ?ingredient) :-
+    halalCandidate(?dish, ?ingredient), category(?dish, CompleteRecipe), ~certificationLeavesOut(?dish, ?ingredient) .
+
 % Integrity checks. In OWL the matching axioms make the ontology inconsistent when they are broken.
 % Datalog has no inconsistency, so each check is a rule that should derive nothing.
 % OWL can only forbid a direct loop (madeFrom is irreflexive), because the transitive role
@@ -124,3 +170,11 @@ integrityViolation(?dish, ?ingredient) :-
 @export pizzaBaseProblem :- csv {} .
 @export twoBases :- csv {} .
 @export twoTypes :- csv {} .
+@export hiddenIngredient :- csv {} .
+@export hiddenAnimalIngredient :- csv {} .
+@export glutenIn :- csv {} .
+@export hiddenGluten :- csv {} .
+@export onlyHiddenVegetarianViolation :- csv {} .
+@export lightVeganDish :- csv {} .
+@export explanationStep :- csv {} .
+@export wouldBecomeHalalIf :- csv {} .

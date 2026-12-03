@@ -1,4 +1,4 @@
-"""Compare HermiT and Nemo exports and check the 14 competency questions."""
+"""Compare HermiT and Nemo exports and check the competency questions."""
 
 import argparse
 import csv
@@ -25,6 +25,34 @@ def load(directory, relation):
 def require(condition, question):
     if not condition:
         raise SystemExit(f"Competency check failed: {question}")
+
+
+def check_report_questions(nemo_dir, results):
+    """Check the Nemo answers to the report's competency questions that need the new rules."""
+    menu = {dish for dish, in results["menuDish"]}
+    hidden_animal = load(nemo_dir, "hiddenAnimalIngredient")
+    require({dish for dish, _ in hidden_animal} == menu - {
+        "VeganGardenPizza", "TonnoPizza", "CashewVegetableStirFry", "ChickpeaTomatoStew", "TofuRiceBowl"}
+        and ("PestoSpecialePizza", "Parmesan") in hidden_animal
+        and ("CaesarSalad", "Anchovy") in hidden_animal, "report CQ1")
+    gluten = load(nemo_dir, "glutenIn")
+    require({dish for dish, _ in gluten} == {
+        "BeefBurger", "CaesarSalad", "Cheeseburger", "CreamyMushroomPasta", "MargheritaPizza",
+        "PestoSpecialePizza", "PorkShoyuRamen", "ShrimpTempura", "TonnoPizza"}
+        and load(nemo_dir, "hiddenGluten") == gluten, "report CQ3")
+    require(load(nemo_dir, "onlyHiddenVegetarianViolation") == {
+        ("BeefBurger", "Beef"), ("CaesarSalad", "Anchovy"), ("CaesarSalad", "AnimalRennet"),
+        ("Cheeseburger", "Beef"), ("MisoSoup", "BonitoFlakes"), ("PadThai", "Anchovy"),
+        ("PestoSpecialePizza", "AnimalRennet"), ("PorkShoyuRamen", "Pork"),
+        ("ThaiGreenCurry", "Anchovy")}, "report CQ8")
+    require(load(nemo_dir, "wouldBecomeHalalIf") == {
+        ("CertifiedGelatinFixture", "PorkGelatin"), ("PorkShoyuRamen", "PorkBroth")}, "report CQ7")
+    steps = load(nemo_dir, "explanationStep")
+    require({step for dish, restriction, culprit, step in steps
+             if (dish, restriction, culprit) == ("PestoSpecialePizza", "NutAllergy", "PineNut")}
+            == {"Pesto", "PineNut"}, "explanation path")
+    require(load(nemo_dir, "lightVeganDish") == {
+        ("CashewVegetableStirFry",), ("ChickpeaTomatoStew",), ("TofuRiceBowl",)}, "report CQ9")
 
 
 def compare(owl_dir, nemo_dir):
@@ -88,7 +116,8 @@ def compare(owl_dir, nemo_dir):
                     for dish in ("CertifiedGelatinFixture", "GelatinAndPorkFixture")), "Q13")
     require({("TonnoPizza", "VegetarianDiet", "Tuna"),
              ("ThaiGreenCurry", "VegetarianDiet", "Anchovy")} <= violates, "Q14")
-    print(f"Passed all 14 competency checks. Both engines agree on "
+    check_report_questions(nemo_dir, results)
+    print(f"Passed all 14 competency checks and the report CQ1, CQ3, CQ7, CQ8, CQ9 checks. Both engines agree on "
           f"{sum(map(len, results.values()))} tuples across {len(results)} relations.")
     if taxonomy:
         print(f"They also agree on {sum(map(len, taxonomy.values()))} tuples across "

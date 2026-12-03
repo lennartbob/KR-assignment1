@@ -2,8 +2,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{booktabs,enumitem}
-\title{SafeSlice, Step 5: Shared Data and Implementation\\ \large The six CSV files and exactly how to load them into Prot\'eg\'e and Nemo}
-\author{SafeSlice group}
+\title{DietProof, Step 5: Shared Data and Implementation\\ \large The six CSV files and exactly how to load them into Prot\'eg\'e and Nemo}
+\author{DietProof group}
 \date{v1.0}
 \begin{document}
 \maketitle
@@ -29,7 +29,7 @@ customers.csv & customer, restriction & 7 & hasRestriction facts\\
 
 \section{Loading into datalog (Nemo), step by step}
 \begin{enumerate}[leftmargin=*, itemsep=2pt]
-\item Clone the repo, open it in VS Code, the rules file is \texttt{datalog/safeslice.rls}.
+\item Clone the repo, open it in VS Code, the rules file is \texttt{datalog/dietproof.rls}.
 \item At the top of the rules file, import the CSVs as facts:
 \begin{verbatim}
 @import hasTopping :- csv { resource = "../data/pizzas.csv" } .
@@ -41,7 +41,7 @@ customers.csv & customer, restriction & 7 & hasRestriction facts\\
 \end{verbatim}
 Each row of a file becomes one fact, for example the row Pesto,PineNut becomes madeFrom(Pesto, PineNut). Check the exact import syntax against the Nemo documentation (knowsys.github.io/nemo-doc) for the installed version, and mind the header row.
 \item Below the imports, write the rules (contains recursion, safety rules).
-\item Run: \texttt{nmo safeslice.rls}. Derived relations marked with @output are written as CSV files into a results folder. Or paste everything into the browser playground (tools.iccl.inf.tu-dresden.de/nemo) with the facts inline.
+\item Run: \texttt{nmo dietproof.rls}. Derived relations marked with @output are written as CSV files into a results folder. Or paste everything into the browser playground (tools.iccl.inf.tu-dresden.de/nemo) with the facts inline.
 \item Query the competency questions and save the outputs, those derived rows are our inferences for the report.
 \end{enumerate}
 

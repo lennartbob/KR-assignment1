@@ -1,12 +1,7 @@
 % ---------------------------------------------------------------------------
-% KR project report: LNCS skeleton
-% This file contains STRUCTURE ONLY (sections, empty tables, placeholders).
-% All text is written by the group. Lines starting with % are notes taken
-% from the course project description and are not printed.
-%
-% Limits: initial version 3-5 pages; final version max 10 pages,
-%         excluding references and appendices.
-% Initial version is ANONYMOUS: no names, no group number anywhere.
+% KR project, initial report (LNCS). One file, nothing else to upload except
+% llncs.cls and splncs04.bst, which are already in the Overleaf project.
+% Sections 5 and 6 are reserved for the evaluation and conclusion.
 % ---------------------------------------------------------------------------
 \documentclass[runningheads]{llncs}
 
@@ -17,256 +12,224 @@
 \usepackage{amsmath,amssymb}
 \usepackage{xcolor}
 \usepackage{listings}
+\usepackage{forest}
 \usepackage[hidelinks]{hyperref}
+\usepackage[normalem]{ulem}
 
-% Red reminder that shows in the PDF. Remove every \todo before uploading.
+% Delete this line before uploading: any \todo that is left then gives a
+% compile error, which is a safety check.
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-% Monospace names for classes, properties and predicates, e.g. \kb{VeganDish}
-\newcommand{\kb}[1]{\texttt{#1}}
+\newcommand{\kb}[1]{\texttt{#1}}          % names in running text
+\newcommand{\dl}[1]{\mathsf{#1}}          % names inside axioms
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, columns=fullflexible,
+        frame=single, xleftmargin=2pt, xrightmargin=2pt, aboveskip=4pt, belowskip=2pt}
 
-% Boxes for Datalog rules and query examples
-\lstset{basicstyle=\ttfamily\small, breaklines=true, columns=fullflexible,
-        frame=single, xleftmargin=2pt, xrightmargin=2pt}
+% Spacing around floats and captions (page margins are those of the template)
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\raggedbottom
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
 
 \begin{document}
 
-\title{SafeServe: [doing what] [to what] [where] with [formalism 1] and [formalism 2]}
-\titlerunning{\todo{short title}}
+\title{DietProof: Checking Allergen and Diet Compliance of Restaurant Menus with OWL and Datalog}
+\titlerunning{DietProof: Menu Compliance with OWL and Datalog}
 
-% Anonymous for the initial version (hotcrp review). Add names only in the
-% final version if the course asks for them.
+
+% Keep these three lines for the initial version (anonymous peer review).
 \author{Anonymous}
 \authorrunning{Anonymous}
 \institute{Anonymous}
 
 \maketitle
 
+% ===========================================================================
 \begin{abstract}
-% 1. PROBLEM (1 to 2 sentences)
-%    Who has the problem and why a simple lookup is not enough.
-%    Facts: allergies and diets; ingredients hidden inside sauces, doughs, dressings.
-\todo{problem}
+A menu tells you the main ingredients of a dish, but not what is inside those ingredients. For someone with an allergy, an intolerance or a diet this is a problem, because the ingredient they have to avoid is often hidden. In this project we built DietProof, a knowledge base for the menu of an international restaurant. It has 16 dishes, 74 ingredients, 13 dietary restrictions and 9 guests. We wrote the same knowledge in two formalisms, OWL~2~DL and Datalog. Both can tell for each guest if a dish is safe, unsafe or unknown. For the final report we want to compare the two and use them in a small web interface that also shows the reason for each answer.
 
-% 2. WHAT WE BUILT (1 sentence)
-%    One knowledge base, two formalisms, same data.
-%    Facts: OWL 2 DL and Datalog; both generated from the same CSV files.
-\todo{approach}
-
-% 3. WHAT IS IN IT (1 sentence)
-%    Size and scope, with numbers.
-%    Facts: 16 menu dishes, 74 ingredients in 32 types, 13 restrictions, 9 customers.
-\todo{scope}
-
-% 4. HOW THE REASONING WORKS (1 to 2 sentences)
-%    The main inference, in plain words.
-%    Facts: follows "made from" chains; categories come from the ingredient type;
-%    answer per customer is safe, unsafe or unknown.
-\todo{reasoning}
-
-% 5. RESULT (1 to 2 sentences)
-%    What the comparison showed. For the 20 Nov version: what you will compare.
-%    Facts: both engines agree on all 14 competency questions; about 10 s in HermiT,
-%    a few ms in Nemo; OWL infers class links and catches wrong data; Datalog is
-%    more direct for negation, counting and witnesses.
-\todo{result}
-
-\keywords{\todo{keyword} \and \todo{keyword} \and \todo{keyword}}
+\keywords{Ontology \and OWL \and Datalog \and Food allergies \and Dietary restrictions}
 \end{abstract}
+
 
 % ===========================================================================
 \section{Introduction}
-% Course description:
-%  - introduce and motivate the domain
-%  - how the knowledge base would be used in a greater AI system
-%  - scope, goals, and competency questions
-%  - if relevant: research questions
-% Graded: "Introduction and motivation", "Competency questions".
 
-\subsection{Domain and Motivation}
-\todo{text}
+\subsection{Domain and Use in a Larger AI System}
+Most people can go to a restaurant without thinking twice about what they will eat. Unfortunately, this is not the case for everyone. For people with specific allergy or diet, a wrong choice can cause an allergic reaction or go against their religion or moral standpoints. For example, a nut allergy can discourage eating out ~\cite{leftwich2011}. A menu often lists only the main ingredients, for example \emph{Pesto Speciale Pizza: pizza dough, pesto, mozzarella and rucola}. Even with the allergen information required in the EU, a guest may not learn that the pesto contain pine nuts, which are not one of the listed allergens ~\cite{eu1169}.
 
-\subsection{Scope and Goals}
-\todo{text}
+To solve this problem, a knowledge base that follows ingredients through several layers (pizza, pesto, pine nuts) is used in a dashboard with two views. In the guest view, a guest indicates their allergies or diets, after which every menu item is shown as ``safe'', ``unsafe'', or ``unknown'', together with the ingredient that causes this result. In the kitchen view, the staff add new dishes and ingredients, which are checked for contradictions before the guests see them. The results come from two formalisms, \textit{OWL} and \textit{Datalog}, which handle missing information differently and are therefore compared. A first mock-up of both views has been made and can be viewed \uline{here}.
 
-\subsection{Competency Questions}
-\todo{one or two sentences that introduce the table}
+\subsection{Scope, Goals and Competency Questions}
+The domain of an international restaurant is chosen to cover a variety of cuisines, which exposes different hidden ingredients, such as wheat in soy sauce. The knowledge base contains 16 menu dishes of 12 dish types, 74 ingredients of 32 ingredient types, 14 categories (such as Nut and Pork), 13 restrictions covering allergies, religious and ethical diets, and 9 example guests with one or more of these restrictions, who are used to test the result. The model is kept qualitative and simple: the only possible results are ``safe'', ``unsafe'' or ``unknown''. Cross-contamination, such as the preparation of vegetables on the same surface as meat, is not covered because it depends on how food is handled in the kitchen. A simple ingredient list is not enough for this domain, since results must be derived through several layers of ingredients and an unknown ingredient must not be considered safe. The goal is to build the knowledge base in \textit{OWL} and in \textit{Datalog} using the same data, so that the two can be compared. Competency questions define the requirements of an ontology as questions that it must be able to answer~\cite{gruninger1995}. Table~\ref{tab:cq} shows the twelve competency questions of this project.
 
-\begin{table}[t]
-\caption{\todo{caption}}
+\begin{table}[!htb]\footnotesize
+\caption{Competency questions of the knowledge base}
 \label{tab:cq}
 \centering
-\begin{tabularx}{\textwidth}{@{}lX@{}}
+\newcommand{\cq}[1]{#1\rule[-2.0em]{0pt}{0pt}}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
-ID & Competency question \\
-\midrule
-CQ1 & \todo{question} \\
-CQ2 & \todo{question} \\
-CQ3 & \todo{question} \\
+\cq{CQ1} & Which dishes contain animal-based ingredients that are not clear from the menu? \\
+\cq{CQ2} & Which dishes can a guest with a Kosher diet eat, and why are other dishes not allowed?\\
+\cq{CQ3} & Which dishes contain gluten, including hidden gluten? \\
+\cq{CQ4} & Which dishes are a risk for guests with a peanut allergy, and are dishes with only other nuts excluded?\\
+\cq{CQ5} & Which dishes contain dairy, and are dishes with plant-based alternatives excluded? \\
+\cq{CQ6} & Can a dish with an unknown ingredient be considered safe for guest with a dietary restriction? \\
+\cq{CQ7} & Which dishes would become halal if an ingredient were halal certified, and why?\\
+\cq{CQ8} & Which dishes are not vegetarian only because of a hidden ingredient? \\
+\cq{CQ9} & Which light dishes (at most 600 kcal) can vegan guest eat? \\
+\cq{CQ10} & Can a dish that contains meat be classified as vegetarian? \\
+\cq{CQ11} & Which dishes are unsafe for gluten-intolerant guests, and which ingredients cause this? \\
+\cq{CQ12} & Which guests have two or more dietary restrictions, and which dishes can they eat? \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-% Only if the group has research questions (bonus points in the grading scheme).
-% \subsection{Research Questions}
+\newpage
+\subsection{Research Questions}
+This project has two research questions.
+
+\smallskip
+\noindent\textbf{RQ1:} What are the advantages and limitations of \textit{OWL} and \textit{Datalog} when they are used to formalize the same restaurant domain?
+
+\smallskip
+\noindent\textbf{RQ2:} How can \textit{OWL} and \textit{Datalog} reasoning be integrated into a web interface that helps guests understand why a dish is ``safe'', ``unsafe'' or ``unknown'' for them?
 
 % ===========================================================================
 \section{Design Process}
-% Course description, knowledge engineering process:
-%  1. requirements analysis through competency questions
-%  2. collection of relevant terms (around 50-100)
-%  3. formalization of the domain knowledge in the two formalisms
-%  4. evaluation through formalized competency questions where possible
-% Graded: "Design process".
-\todo{text}
-
-\begin{table}[t]
-\caption{\todo{caption}}
-\label{tab:terms}
-\centering
-\begin{tabularx}{\textwidth}{@{}lrX@{}}
-\toprule
-Kind of term & Count & Examples \\
-\midrule
-\todo{kind} & \todo{n} & \todo{examples} \\
-\todo{kind} & \todo{n} & \todo{examples} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+The design process was carried out in the four steps of the assignment. First, the requirements were identified using competency questions, which were designed to simulate realistic scenarios in a restaurant. The first version only covered pizzas, which was changed to an international menu after feedback. Second, the relevant terms were collected by investigating several restaurant menus, after which the group agreed on a final selection. This resulted in 98 classes, 12 properties and 131 individuals, which is above the suggested 50 to 100 terms because many ingredients are made from other ingredients. Third, the domain was formalized in both \textit{OWL} and \textit{Datalog}. All data is stored in CSV files that both formalisms use, so that they always work with the same data. Last, a Python file runs both reasoners and compares their answers (Section~\ref{sec:eval}).
 
 % ===========================================================================
 \section{Formalization in OWL}
-% Course description:
-%  - overview and structure of ontology
-%  - where definitions and partial definitions were used
-%  - illustrate mechanics by explaining a complex inference on an example
-% Graded: "Design decisions in the two formalisms", "Reasoning example".
-% Knowledge base criteria: at least 50 names and 10 complex definitions,
-% all of ALC plus 5 constructs beyond, design patterns from the lectures.
+\label{sec:owl}
 
 \subsection{Overview and Structure of the Ontology}
-\todo{text}
+\sloppy The ontology is written in OWL~2~DL~\cite{owlprimer} and is checked with the HermiT reasoner~\cite{hermit}. The main classes are shown in Figure~\ref{fig:ontology}. A dish is linked to the ingredients on the menu with \kb{hasIngredient}, and an ingredient is linked to its parts with \kb{madeFrom}. These two are combined in the property \kb{contains}, which therefore also reaches ingredients that are hidden deeper in a recipe (for example, pine nuts in pesto). A restriction \kb{forbids} one or more categories, such as \kb{Nut} or \kb{Pork}. The categories are not added to every ingredient separately, but to the ingredient type: \kb{TreeNut} has the category \kb{Nut}, which means that every tree nut automatically has this category as well.
 
-\begin{figure}[t]
+
+\begin{figure}[!htb]
 \centering
-% \includegraphics[width=\textwidth]{figures/ontology-overview.pdf}
-\fbox{\parbox[c][3cm][c]{0.9\textwidth}{\centering \todo{figure}}}
-\caption{\todo{caption}}
+\vspace{20pt}
+\resizebox{\textwidth}{!}{%
+\begin{forest}
+for tree={font=\scriptsize\sffamily, grow'=east, anchor=west, child anchor=west, parent anchor=east,
+  draw, rounded corners=2pt, align=left, inner sep=2.5pt, l sep=12pt, s sep=3pt,
+  edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(5pt,0) |- (.child anchor)\forestoption{edge label};}}
+[Thing
+  [Dish (19)
+    [MenuDish (16){,} EvaluationFixture (3)]
+    [12 dish types: Pizza{,} Ramen{,} Curry{,} \dots]
+    [defined: VeganDish{,} NutFreeDish{,} \dots, fill=black!8]
+  ]
+  [Ingredient (74)
+    [AnimalSourced: MeatProduct{,} DairyProduct{,} \dots]
+    [PlantSourced: Vegetable{,} TreeNut{,} \dots]
+    [Prepared: Sauce{,} DoughOrBatter{,} \dots]
+    [defined: CompositeIngredient{,} PizzaIngredient, fill=black!8]
+  ]
+  [DietaryRestriction (13)
+    [Allergy{,} Diet{,} Intolerance]
+  ]
+  [Customer (9)
+    [defined: MultiRestrictionCustomer, fill=black!8]
+  ]
+]
+\end{forest}%
+}
+\caption{Main classes of the ontology (individuals in brackets). Grey boxes are defined classes.}
 \label{fig:ontology}
 \end{figure}
+\newpage
+\subsection{Definitions and Reasoning Example}
+Partial definitions (subclass axioms) are used for the taxonomy and for the categories of the ingredient types, as shown in~(\ref{ax:partial}). Full definitions (equivalence axioms) are used for the 24 classes that should be filled by the reasoner, for example the class of nut-free dishes~(\ref{ax:nutfree}). For every restriction there is also an axiom which states when a dish violates it~(\ref{ax:violation}). In these axioms, $N$ is used as a short form of $\exists\dl{ingredientCategory}.\{\dl{Nut}\}$.
 
-\subsection{Definitions and Partial Definitions}
-\todo{text}
-
-% How to typeset description logic axioms (replace with the group's axioms):
-%   \sqsubseteq  subclass        \equiv  equivalence
-%   \sqcap  and    \sqcup  or    \neg  not
-%   \exists r.C    \forall r.C   \circ  property chain
+{\small\setlength{\jot}{1pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 \begin{align}
-\todo{name} &\equiv \todo{definition} \label{ax:def}\\
-\todo{name} &\sqsubseteq \todo{partial definition} \label{ax:partial}
-\end{align}
+\dl{TreeNut} &\sqsubseteq \dl{PlantSourcedIngredient} \sqcap N \label{ax:partial}\\
+\dl{NutFreeDish} &\equiv \dl{CompleteRecipe} \sqcap \neg\exists\dl{contains}.N \label{ax:nutfree}\\
+\dl{Dish} \sqcap \exists\dl{contains}.N &\sqsubseteq \exists\dl{violatesRestriction}.\{\dl{NutAllergy}\} \label{ax:violation}\\
+\dl{hasIngredient} &\sqsubseteq \dl{contains}, \qquad \dl{contains} \circ \dl{madeFrom} \sqsubseteq \dl{contains} \label{ax:chain}
+\end{align}}
 
-\subsection{Reasoning Example}
-\todo{text: one inference that needs several axioms, step by step}
+Besides $\mathcal{ALC}$, a property chain and a property hierarchy~(\ref{ax:chain}), an inverse property, nominals, a qualified number restriction and a data property with a number range are used. Unfortunately, this is not enough to conclude that a dish is nut-free, because under the open world assumption there could always be an ingredient that was not mentioned. Therefore, every complete recipe has a closure axiom which lists all of its ingredients.
 
+To illustrate this, the dish \kb{PestoSpecialePizza} is used, for which the menu only mentions pesto, mozzarella and rucola. Because pesto is \kb{madeFrom PineNut}, it follows from~(\ref{ax:chain}) that the pizza \kb{contains PineNut}. \kb{PineNut} is a \kb{TreeNut} and therefore has the category \kb{Nut}~(\ref{ax:partial}). Consequently, the pizza violates the \kb{NutAllergy}~(\ref{ax:violation}) and cannot be a \kb{NutFreeDish}~(\ref{ax:nutfree}).
 % ===========================================================================
 \section{Formalization in Datalog}
-% Course description: following a similar structure as the OWL section.
+\label{sec:datalog}
+\sloppy The Datalog program is written for the Nemo rule engine~\cite{nemo}, in which the same CSV files are imported as facts. The three most important rules are shown in Listing~\ref{lst:rules}. The first rule is recursive, which gives the same result as the property chain in OWL. The second rule derives a violation when a dish contains an ingredient with a category that is forbidden by a restriction. In the third rule negation is used: a dish complies with a restriction when its recipe is complete and no violation was derived. Therefore, the closure axiom of OWL is not needed in Datalog. For the pesto pizza, the fact \kb{violation(PestoSpecialePizza, NutAllergy, PineNut)} is derived, in which the last argument is the reason that will be shown to the guest.
 
-\subsection{Overview and Structure of the Program}
-\todo{text}
-
-\subsection{Rules}
-\todo{text}
-
-\begin{lstlisting}[caption={\todo{caption}}, label={lst:rules}]
-% paste the group's own rule(s) here
+\begin{lstlisting}[caption={Main rules of the Datalog program}, label={lst:rules}]
+containsIngredient(?d, ?c) :-
+    containsIngredient(?d, ?i), madeFrom(?i, ?c) .
+violation(?d, ?r, ?i) :-
+    containsIngredient(?d, ?i), category(?i, ?c), forbids(?r, ?c) .
+complies(?d, ?r) :-
+    category(?d, CompleteRecipe), restriction(?r), ~blocked(?d, ?r) .
 \end{lstlisting}
-
-\subsection{Reasoning Example}
-\todo{text: the same inference as in the OWL section, step by step}
 
 % ===========================================================================
 \section{Evaluation}
-% Course description:
-%  - evaluation of the two formalizations in terms of competency questions
-%    (not all need to be answered), goals and reasoning times
-%  - comparison of the two formalisms: advantages and limitations of each
-%    for formalizing the domain
-% Graded: "Analysis (comparison of the two formalisms)".
+\label{sec:eval}
+% Budget: about half a page for sections 5 and 6 together.
+% Measured so far: OWL 2 DL profile check passed, ontology consistent,
+% HermiT about 9.5 s, Nemo about 5 ms, 14 automated checks pass, both
+% engines agree on 610 tuples across 10 relations.
+% Not yet done: the 12 competency questions of Table 1 as queries.
+% Space: about three quarters of a page for sections 5 and 6 together.
+We evaluated both formalizations on the same restaurant menu of 16
+dishes. The OWL ontology passed the OWL~2~DL profile and consistency
+checks. HermiT and Nemo agreed on 610 result tuples across 10 shared
+relations, and all 14 existing automated checks passed.
 
-\subsection{Competency Questions}
-\todo{text}
+The results already illustrate several of the questions in
+Table~\ref{tab:cq}. For CQ6, both systems returned ``unknown'' for
+Lisa's dressing bowl because the recipe was incomplete. For CQ11,
+both traced the gluten in Pork Shoyu Ramen through the soy sauce
+and its wheat flour. CQ10 illustrates a difference between the
+formalisms. HermiT found the vegetarian salami class unsatisfiable,
+and Nemo reported an integrity violation identifying salami as
+the offending ingredient.
 
-\begin{table}[t]
-\caption{\todo{caption}}
-\label{tab:eval}
-\centering
-\begin{tabularx}{\textwidth}{@{}lXXl@{}}
-\toprule
-ID & OWL & Datalog & Same answer \\
-\midrule
-CQ1 & \todo{result} & \todo{result} & \todo{yes/no} \\
-CQ2 & \todo{result} & \todo{result} & \todo{yes/no} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Reasoning Times}
-\todo{text}
-
-\begin{table}[t]
-\caption{\todo{caption}}
-\label{tab:times}
-\centering
-\begin{tabular}{@{}lll@{}}
-\toprule
-Task & Reasoner and version & Time \\
-\midrule
-\todo{task} & \todo{reasoner} & \todo{time} \\
-\todo{task} & \todo{reasoner} & \todo{time} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Comparison of the Two Formalisms}
-\todo{text}
+For the final report, the twelve competency questions will be written as queries in both formalisms, and the two will be compared on their answers, their explanations and their reasoning time.
+% ===========================================================================
+% \section{Conclusion and Outlook}
+% \todo{conclusion text}
 
 % ===========================================================================
-\section{Conclusion and Outlook}
-% Graded: "Conclusions and Outlook".
-\todo{text}
-
-% ===========================================================================
-% References do not count towards the page limit.
 \bibliographystyle{splncs04}
 \begin{thebibliography}{9}
-\bibitem{owl} W3C. \textit{OWL 2 Web Ontology Language Primer}, second edition.
-  \url{https://www.w3.org/TR/owl2-primer/}.
-\bibitem{nemo} Nemo documentation. \textit{Nemo's rule language}.
-  \url{https://knowsys.github.io/nemo-doc/intro/tour/}.
-% \bibitem{key} \todo{further references}
+\bibitem{eu1169} European Parliament, Council of the European Union: Regulation (EU) No 1169/2011 on the provision of food information to consumers. Official Journal of the European Union \textbf{L 304}, 18--63 (2011). \url{https://eur-lex.europa.eu/eli/reg/2011/1169/oj}
+\bibitem{hermit} Glimm, B., Horrocks, I., Motik, B., Stoilos, G., Wang, Z.: HermiT: An OWL 2 reasoner. Journal of Automated Reasoning \textbf{53}(3), 245--269 (2014)
+\bibitem{gruninger1995} Gr\"uninger, M., Fox, M.S.: Methodology for the design and evaluation of ontologies. In: IJCAI-95 Workshop on Basic Ontological Issues in Knowledge Sharing, Montreal (1995)
+\bibitem{owlprimer} Hitzler, P., Kr\"otzsch, M., Parsia, B., Patel-Schneider, P.F., Rudolph, S. (eds.): OWL 2 Web Ontology Language Primer (Second Edition). W3C Recommendation (2012)
+\bibitem{nemo} Ivliev, A., Ellmauthaler, S., Gerlach, L., Marx, M., Mei{\ss}ner, M., Meusel, S., Kr\"otzsch, M.: Nemo: First glimpse of a new rule engine. In: ICLP 2023. EPTCS, vol. 385, pp. 333--335 (2023)
+\bibitem{leftwich2011} Leftwich, J., Muncer, K., Shepherd, R., Raats, M.M., Barnett, J., Gowland, M.H., Lucas, J.S.: The challenges for nut-allergic consumers of eating out. Clinical \& Experimental Allergy \textbf{41}(2), 243--249 (2011)
 \end{thebibliography}
 
 % ===========================================================================
-% Appendices do not count towards the page limit.
 \appendix
 
 \section{Team Contributions}
-% Required by the course: a short section clarifying how each team member
-% contributed. In the anonymous initial version use "Member 1" etc., no names.
-\todo{text}
-
-\section{Version History}
-% Required: a screenshot that shows version tracking (report, knowledge base,
-% code). Anonymize the screenshot for the initial version.
-\begin{figure}[h]
+\begin{table}[h]\small
+\caption{Team contributions (anonymous version)}
+\label{tab:team}
 \centering
-% \includegraphics[width=\textwidth]{figures/version-history.png}
-\fbox{\parbox[c][3cm][c]{0.9\textwidth}{\centering \todo{screenshot}}}
-\caption{\todo{caption}}
-\label{fig:history}
-\end{figure}
-
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+All & Domain and scope, collection of terms, competency questions, review of the report \\
+Member 1 & First knowledge base in OWL and Datalog, comparison of both reasoners; Section 5 \\
+Member 2 & Verification of the ontology with HermiT; Section 2 \\
+Member 3 & International menu, ingredient taxonomy, extra OWL constructs and Datalog rules; Sections 3 and 4, Figure 1 \\
+Member 4 & Background literature, scope and size overview of the knowledge base, research questions; Section 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% ===========================================================================
 \end{document}

@@ -22,7 +22,7 @@ NS = {
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 XSD_NON_NEGATIVE_INTEGER = NS["xsd"] + "nonNegativeInteger"
 XSD_INTEGER = NS["xsd"] + "integer"
-# A light dish has at most this many kcal. datalog/safeslice.rls uses the same number.
+# A light dish has at most this many kcal. datalog/dietproof.rls uses the same number.
 LIGHT_DISH_MAX_KCAL = 600
 # Classes kept from the WebProtégé baseline, with their names in this ontology.
 # Every other baseline class (the pizza-era ingredient and pizza classes) is retired:

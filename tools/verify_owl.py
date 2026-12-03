@@ -15,7 +15,7 @@ def verify(protege, output, java, compiler):
     bundles = sorted((protege / "bundles").glob("*.jar"))
     hermit, = (protege / "plugins").glob("org.semanticweb.hermit-*.jar")
     owlapi = protege / "bundles" / "owlapi-osgidistribution.jar"
-    with TemporaryDirectory(prefix="safeslice-owl-") as temporary:
+    with TemporaryDirectory(prefix="dietproof-owl-") as temporary:
         folder = Path(temporary)
         nested_jars = []
         for bundle in (owlapi, hermit):
