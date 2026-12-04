@@ -24,6 +24,10 @@ XSD_NON_NEGATIVE_INTEGER = NS["xsd"] + "nonNegativeInteger"
 XSD_INTEGER = NS["xsd"] + "integer"
 # A light dish has at most this many kcal. datalog/dietproof.rls uses the same number.
 LIGHT_DISH_MAX_KCAL = 600
+ONTOLOGY_NAME = "DietProof"
+ONTOLOGY_VERSION = "1.0"
+# The row of data/descriptions.csv that describes the ontology itself.
+ONTOLOGY_ROW = "_ontology"
 # Classes kept from the WebProtégé baseline, with their names in this ontology.
 # Every other baseline class (the pizza-era ingredient and pizza classes) is retired:
 # the ingredient taxonomy now comes from data/type_hierarchy.csv.
@@ -92,9 +96,15 @@ def element(tag, parent=None, *, about=None, resource=None, collection=False):
     return node
 
 
-def label(node, value):
-    element("rdfs:label", node).set(XML_LANG, "en")
+def label(node, value, language="en"):
+    element("rdfs:label", node).set(XML_LANG, language)
     node[-1].text = value
+
+
+def comment(node, value):
+    if value.strip():
+        element("rdfs:comment", node).set(XML_LANG, "en")
+        node[-1].text = value.strip()
 
 
 def reference(resource):
@@ -235,6 +245,37 @@ def add_covering(node, class_iris):
     element("owl:equivalentClass", node).append(
         expression("owl:unionOf", *(reference(value) for value in sorted(class_iris)))
     )
+
+
+def annotate(tree):
+    """Add the documentation from data/descriptions.csv: an English comment and a Dutch label per term."""
+    with (ROOT / "data" / "descriptions.csv").open(encoding="utf-8", newline="") as source:
+        rows = {row["name"]: row for row in csv.DictReader(source)}
+    header = rows.pop(ONTOLOGY_ROW, None)
+    if header:
+        ontology = tree.find(qname("owl:Ontology"))
+        label(ontology, ONTOLOGY_NAME)
+        comment(ontology, header["comment"])
+        element("owl:versionInfo", ontology).text = ONTOLOGY_VERSION
+    seen = set()
+    for tag in ("owl:Class", "owl:ObjectProperty", "owl:DatatypeProperty"):
+        for node in tree.findall(qname(tag)):
+            if node.get(ABOUT) is None:
+                continue
+            english = node.find(qname("rdfs:label"))
+            name = english.text if english is not None else node.get(ABOUT).rsplit("#", 1)[-1]
+            if english is None:
+                label(node, name)
+            row = rows.get(name)
+            if row is None:
+                continue
+            seen.add(name)
+            if row["label_nl"].strip():
+                label(node, row["label_nl"].strip(), "nl")
+            comment(node, row["comment"])
+    unknown = sorted(set(rows) - seen)
+    if unknown:
+        raise ValueError(f"descriptions.csv names terms that are not in the ontology: {unknown}")
 
 
 def single_valued(rows, filename):
@@ -596,6 +637,7 @@ def build(cq10_test=False):
         restriction("hasIngredient", "owl:allValuesFrom", allowed_source),
     ))
 
+    annotate(tree)
     for prefix, namespace in NS.items():
         ET.register_namespace(prefix, namespace)
     ET.indent(tree, space="    ")

@@ -1,0 +1,112 @@
+name,kind,label_nl,comment
+_ontology,ontology,,"Ontology for checking whether the dishes on a restaurant menu fit the allergies, intolerances and diets of a guest. It follows ingredients through every layer of a recipe."
+Ingredient,class,Ingrediënt,"Anything that can be part of a dish, from a raw product such as milk to a prepared one such as pesto."
+HotSpiciness,class,Zeer pittig,Spiciness level of a very spicy ingredient. One hot ingredient makes a dish spicy.
+NoSpiciness,class,Niet pittig,Spiciness level of an ingredient that is not spicy at all.
+PescatarianDiet,class,Pescotarisch dieet,"Diet without meat, where fish is allowed."
+SpicinessLevel,class,Pittigheidsniveau,"How spicy an ingredient is. Every level is one of none, low, medium or hot."
+MediumSpiciness,class,Middelmatig pittig,Spiciness level of a moderately spicy ingredient.
+KosherDiet,class,Koosjer dieet,Diet that follows the kosher rules modelled here: no pork and no shellfish.
+LowSpiciness,class,Licht pittig,Spiciness level of a mildly spicy ingredient.
+LactoseIntolerance,class,Lactose-intolerantie,"Intolerance to lactose, which is found in most dairy products."
+VegetarianDiet,class,Vegetarisch dieet,"Diet without meat, fish, shellfish and animal rennet."
+Customer,class,Klant,A guest of the restaurant who can have dietary restrictions.
+HalalDiet,class,Halal dieet,Diet that follows the halal rule modelled here: no pork.
+Diet,class,Dieet,"A dietary restriction that is chosen for ethical, religious or lifestyle reasons."
+NutAllergy,class,Notenallergie,Allergy to tree nuts such as pine nuts and cashews.
+VeganDiet,class,Veganistisch dieet,"Diet without any animal product: no meat, fish, shellfish, dairy, egg or animal rennet."
+Pizza,class,Pizza,A dish made on a dough base. A pizza has exactly one base.
+Dish,class,Gerecht,"Something the restaurant can serve. A dish has direct ingredients, and these can have components of their own."
+DietaryRestriction,class,Dieetbeperking,"A reason why a guest cannot eat certain ingredients: an allergy, an intolerance or a diet."
+Allergy,class,Allergie,A dietary restriction caused by an allergic reaction to a kind of ingredient.
+Intolerance,class,Intolerantie,A dietary restriction caused by a food component that the body cannot process well.
+Certification,class,Certificering,"An official statement about an ingredient, such as a halal certificate."
+IngredientCategory,class,Ingrediëntcategorie,"A group of ingredients that a dietary restriction can forbid, such as Meat, Dairy or Gluten."
+CompleteRecipe,class,Volledig recept,A dish of which all ingredients are known. Only a complete recipe can be proven safe for a restriction.
+EvaluationFixture,class,Testgerecht,A dish that is not on the menu and only exists to test one specific case of the reasoning.
+MenuDish,class,Menugerecht,"A dish that is on the menu of the restaurant, in contrast to a dish that only exists for testing."
+GlutenIntolerance,class,Glutenintolerantie,"Intolerance to gluten, which is found in wheat products."
+PeanutAllergy,class,Pinda-allergie,"Allergy to peanuts. Peanuts are legumes, so this is separate from the nut allergy."
+SoyAllergy,class,Soja-allergie,Allergy to soy and products made from soy.
+EggAllergy,class,Ei-allergie,Allergy to egg and products made from egg.
+ShellfishAllergy,class,Schaaldierenallergie,Allergy to crustaceans such as shrimp.
+FishAllergy,class,Visallergie,Allergy to fish and products made from fish.
+Burger,class,Burger,A dish served as a patty in a bun.
+Curry,class,Curry,A dish cooked in a spiced sauce.
+NoodleDish,class,Noedelgerecht,A dish with noodles as its main part.
+Pasta,class,Pasta,A dish with pasta as its main part.
+Ramen,class,Ramen,A noodle dish served in broth.
+RiceBowl,class,Rijstkom,A dish served on a bowl of rice.
+Salad,class,Salade,"A dish of mixed, mostly cold ingredients with a dressing."
+Soup,class,Soep,A liquid dish based on broth or stock.
+Stew,class,Stoofpot,A dish of ingredients that are slowly cooked in liquid.
+StirFry,class,Roerbakgerecht,A dish of ingredients that are quickly fried in a wok.
+Tempura,class,Tempura,A dish of ingredients fried in a light batter.
+AnimalSourcedIngredient,class,Dierlijk ingrediënt,"An ingredient that comes from an animal, such as meat, fish, dairy or egg."
+FoodComponent,class,Voedingsbestanddeel,"A substance inside an ingredient that matters for an intolerance, such as gluten or lactose."
+FungalOrMicrobialIngredient,class,Ingrediënt van schimmels of micro-organismen,"An ingredient from fungi or microbes, such as mushrooms, yeast or microbial rennet."
+MineralIngredient,class,Mineraal ingrediënt,"An ingredient that is not from a living source, such as salt or water."
+PlantSourcedIngredient,class,Plantaardig ingrediënt,An ingredient that comes from a plant.
+PreparedIngredient,class,Bereid ingrediënt,"An ingredient that is made from other ingredients before it goes into a dish, such as a sauce or a dough."
+AnimalDerivative,class,Dierlijk bijproduct,"An animal product that is not meat, fish, dairy or egg, such as gelatin or animal rennet."
+BreadProduct,class,Broodproduct,"A baked product made from dough, such as a bun."
+Broth,class,Bouillon,A prepared liquid made by cooking ingredients in water.
+DairyProduct,class,Zuivelproduct,Milk or a product made from milk.
+DoughOrBatter,class,Deeg of beslag,"A prepared mix based on flour, used for a pizza base or for frying."
+Dressing,class,Dressing,A prepared sauce for salads.
+EggProduct,class,Eiproduct,Egg or a product made from egg.
+FishProduct,class,Visproduct,"Fish or a product made from fish, such as anchovy or bonito flakes."
+Fruit,class,Fruit,The edible fruit of a plant.
+GrainProduct,class,Graanproduct,"A grain or a product made from grain, such as wheat flour or rice."
+HerbOrSpice,class,Kruid of specerij,A plant part used in small amounts to give flavour.
+Legume,class,Peulvrucht,"A seed from a pod, such as a chickpea, a soybean or a peanut."
+MeatPreparation,class,Vleesbereiding,"A prepared ingredient made from meat, such as a beef patty."
+MeatProduct,class,Vleesproduct,Meat from a land animal.
+Noodle,class,Noedel,A prepared ingredient made from dough in long strips.
+PlantBasedAlternative,class,Plantaardig alternatief,"A plant product that replaces an animal product, such as tofu or vegan cheese."
+PlantOil,class,Plantaardige olie,An oil pressed from a plant.
+Sauce,class,Saus,A prepared liquid or paste that is added to a dish for flavour.
+SeasoningPaste,class,Kruidenpasta,"A prepared paste of herbs and spices, such as a curry paste."
+Seaweed,class,Zeewier,An edible plant from the sea.
+ShellfishProduct,class,Schaaldierproduct,"Shellfish or a product made from it, such as shrimp."
+TreeNut,class,Boomnoot,"A nut that grows on a tree, such as a pine nut or a cashew."
+Vegetable,class,Groente,"An edible plant or part of a plant that is not a fruit, nut, grain or legume."
+Vinegar,class,Azijn,A sour liquid made by fermenting a plant product.
+Cheese,class,Kaas,A dairy product made by curdling milk.
+PorkProduct,class,Varkensvleesproduct,Meat or another product from a pig.
+EggFreeDish,class,Eivrij gerecht,A complete recipe without egg at any depth.
+FishFreeDish,class,Visvrij gerecht,A complete recipe without fish at any depth.
+GlutenFreeDish,class,Glutenvrij gerecht,A complete recipe without gluten at any depth.
+HalalCompatibleDish,class,Halal-geschikt gerecht,A complete recipe that contains nothing the halal diet forbids.
+KosherCompatibleDish,class,Koosjer-geschikt gerecht,A complete recipe that contains nothing the kosher diet forbids.
+LactoseFreeDish,class,Lactosevrij gerecht,A complete recipe without lactose at any depth.
+NutFreeDish,class,Notenvrij gerecht,A complete recipe without tree nuts at any depth.
+PeanutFreeDish,class,Pindavrij gerecht,A complete recipe without peanuts at any depth.
+PescatarianDish,class,Pescotarisch gerecht,A complete recipe that contains nothing a pescatarian diet forbids.
+ShellfishFreeDish,class,Schaaldiervrij gerecht,A complete recipe without shellfish at any depth.
+SoyFreeDish,class,Sojavrij gerecht,A complete recipe without soy at any depth.
+VeganDish,class,Veganistisch gerecht,A complete recipe that contains nothing a vegan diet forbids.
+VegetarianDish,class,Vegetarisch gerecht,A complete recipe that contains nothing a vegetarian diet forbids.
+DairyFreeDish,class,Zuivelvrij gerecht,A complete recipe without any dairy ingredient at any depth.
+SpicyDish,class,Pittig gerecht,A dish that contains at least one ingredient with the hot spiciness level.
+CompositeIngredient,class,Samengesteld ingrediënt,An ingredient that is made from at least one other ingredient.
+PlantBasedDish,class,Plantaardig gerecht,A complete recipe with at least one ingredient and no animal sourced ingredient at any depth.
+SeafoodDish,class,Visgerecht,A dish that contains fish or shellfish at any depth.
+PizzaIngredient,class,Pizza-ingrediënt,"An ingredient that ends up in at least one pizza, directly or through another ingredient."
+MultiRestrictionCustomer,class,Klant met meerdere beperkingen,A customer who has at least two dietary restrictions.
+LightDish,class,Licht gerecht,A menu dish with at most 600 kcal.
+SafeForEveryRestrictionDish,class,Gerecht veilig voor elke beperking,A menu dish that complies with every dietary restriction in the ontology.
+HalalWithFixtureException,class,Halal met testuitzondering,Test class for a what-if case: a fixture dish counts as halal when a direct ingredient is halal certified.
+hasIngredient,object property,heeft ingrediënt,Links a dish to an ingredient that is listed directly in its recipe.
+hasBase,object property,heeft basis,"Links a dish to its base, such as the dough of a pizza. A dish has at most one base."
+madeFrom,object property,gemaakt van,Links an ingredient to an ingredient it is directly made from. Pesto is made from pine nuts.
+hasComponent,object property,heeft component,"Links an ingredient to every ingredient inside it, at any depth. It is the transitive version of madeFrom."
+contains,object property,bevat,"Links a dish to every ingredient in it, direct or hidden inside another ingredient."
+isContainedIn,object property,zit in,Links an ingredient to every dish that contains it. It is the inverse of contains.
+ingredientCategory,object property,ingrediëntcategorie,"Links an ingredient to a category that a restriction can forbid, such as Dairy."
+forbids,object property,verbiedt,Links a dietary restriction to an ingredient category that it does not allow.
+hasRestriction,object property,heeft beperking,Links a customer to a dietary restriction of that customer.
+violatesRestriction,object property,schendt beperking,Links a dish to a dietary restriction that it breaks because of something it contains.
+hasCertification,object property,heeft certificering,Links an ingredient to a certification it holds.
+hasSpiciness,object property,heeft pittigheid,Links an ingredient to its spiciness level.
+hasCalories,data property,heeft calorieën,The energy value of a dish in kcal.
