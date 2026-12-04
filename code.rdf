@@ -54,7 +54,7 @@
         <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet" />
         <rdfs:label xml:lang="en">KosherDiet</rdfs:label>
         <rdfs:label xml:lang="nl">Koosjer dieet</rdfs:label>
-        <rdfs:comment xml:lang="en">Diet that follows the kosher rules modelled here: no pork and no shellfish.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Diet that follows the kosher rules modelled here: no pork, no shellfish, and no meat together with dairy in one dish.</rdfs:comment>
     </owl:Class>
     <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#LowSpiciness">
         <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SpicinessLevel" />
