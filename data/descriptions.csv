@@ -6,7 +6,7 @@ NoSpiciness,class,Niet pittig,Spiciness level of an ingredient that is not spicy
 PescatarianDiet,class,Pescotarisch dieet,"Diet without meat, where fish is allowed."
 SpicinessLevel,class,Pittigheidsniveau,"How spicy an ingredient is. Every level is one of none, low, medium or hot."
 MediumSpiciness,class,Middelmatig pittig,Spiciness level of a moderately spicy ingredient.
-KosherDiet,class,Koosjer dieet,Diet that follows the kosher rules modelled here: no pork and no shellfish.
+KosherDiet,class,Koosjer dieet,"Diet that follows the kosher rules modelled here: no pork, no shellfish, and no meat together with dairy in one dish."
 LowSpiciness,class,Licht pittig,Spiciness level of a mildly spicy ingredient.
 LactoseIntolerance,class,Lactose-intolerantie,"Intolerance to lactose, which is found in most dairy products."
 VegetarianDiet,class,Vegetarisch dieet,"Diet without meat, fish, shellfish and animal rennet."
