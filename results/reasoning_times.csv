@@ -1,0 +1,14 @@
+engine,step,run,seconds
+HermiT,load ontology,1,0.019
+HermiT,classify and realise,1,6.827
+HermiT,load ontology,2,0.017
+HermiT,classify and realise,2,6.729
+HermiT,load ontology,3,0.021
+HermiT,classify and realise,3,6.809
+HermiT,load ontology,4,0.016
+HermiT,classify and realise,4,6.722
+HermiT,load ontology,5,0.017
+HermiT,classify and realise,5,6.855
+HermiT,load ontology,median,0.017
+HermiT,classify and realise,median,6.809
+machine,"Windows 11, Intel64 Family 6 Model 186 Stepping 3, GenuineIntel, Python 3.14.3",,
