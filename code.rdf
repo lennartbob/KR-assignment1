@@ -3391,20 +3391,6 @@
             </owl:Class>
         </owl:equivalentClass>
     </owl:Class>
-    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VegetarianSalamiDish">
-        <rdfs:label xml:lang="en">VegetarianSalamiDish</rdfs:label>
-        <owl:equivalentClass>
-            <owl:Class>
-                <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VegetarianDish" />
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasIngredient" />
-                        <owl:hasValue rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Salami" />
-                    </owl:Restriction>
-                </owl:intersectionOf>
-            </owl:Class>
-        </owl:equivalentClass>
-    </owl:Class>
     <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#CompositeIngredient">
         <rdfs:label xml:lang="en">CompositeIngredient</rdfs:label>
         <owl:equivalentClass>

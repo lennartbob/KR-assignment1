@@ -35,7 +35,8 @@ def verify(protege, output, java, compiler):
                             "-classpath", classpath, "-d", temporary, source], check=True)
         subprocess.run([
             java, "-Xmx2g", f"-Dlogback.configurationFile={config}", "-cp", classpath,
-            "VerifyOntology" if compiler else source, str(ROOT / "code.rdf"), str(output.resolve()),
+            "VerifyOntology" if compiler else source, str(ROOT / "code.rdf"),
+            str(ROOT / "tests" / "cq10_vegetarian_salami.rdf"), str(output.resolve()),
         ], check=True)
 
 

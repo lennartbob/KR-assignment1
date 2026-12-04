@@ -38,12 +38,14 @@ public class VerifyOntology {
     private static final String LEGACY_CUSTOMER = "http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj";
 
     private final OWLReasoner reasoner;
+    private final OWLReasoner testReasoner;
     private final OWLDataFactory factory;
     private final String namespace;
     private final Map<String, Set<String>> facts = new HashMap<>();
 
-    private VerifyOntology(OWLReasoner reasoner, OWLDataFactory factory, String namespace) {
+    private VerifyOntology(OWLReasoner reasoner, OWLReasoner testReasoner, OWLDataFactory factory, String namespace) {
         this.reasoner = reasoner;
+        this.testReasoner = testReasoner;
         this.factory = factory;
         this.namespace = namespace;
     }
@@ -92,12 +94,13 @@ public class VerifyOntology {
         for (OWLNamedIndividual dish : instances(cls("HalalWithFixtureException"))) {
             add("halalWithFixtureException", id(dish));
         }
-        if (reasoner.isSatisfiable(cls("VegetarianSalamiDish"))) {
-            throw new IllegalStateException("The vegetarian salami class should be unsatisfiable");
+        Set<OWLClass> incoherent = reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom();
+        if (!incoherent.isEmpty()) {
+            throw new IllegalStateException("code.rdf should be coherent, but these classes are unsatisfiable: " + incoherent);
         }
-        Set<OWLClass> unsatisfiable = reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom();
+        Set<OWLClass> unsatisfiable = testReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom();
         if (!unsatisfiable.equals(Set.of(cls("VegetarianSalamiDish")))) {
-            throw new IllegalStateException("Unexpected unsatisfiable classes: " + unsatisfiable);
+            throw new IllegalStateException("CQ10 test module: unexpected unsatisfiable classes: " + unsatisfiable);
         }
         add("unsatisfiable", "VegetarianSalamiDish");
 
@@ -144,8 +147,8 @@ public class VerifyOntology {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 2) {
-            throw new IllegalArgumentException("Usage: VerifyOntology <ontology.rdf> <output-directory>");
+        if (args.length != 3) {
+            throw new IllegalArgumentException("Usage: VerifyOntology <ontology.rdf> <cq10-test.rdf> <output-directory>");
         }
         OWLOntologyManager manager = OWLManager.createOWLOntologyManager();
         OWLOntology ontology = manager.loadOntologyFromOntologyDocument(Path.of(args[0]).toFile());
@@ -154,14 +157,17 @@ public class VerifyOntology {
             throw new IllegalStateException(profile.toString());
         }
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
+        OWLOntology test = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(Path.of(args[1]).toFile());
+        OWLReasoner testReasoner = new ReasonerFactory().createReasoner(test);
         try {
             if (!reasoner.isConsistent()) {
                 throw new IllegalStateException("The ontology is inconsistent");
             }
             String namespace = ontology.getOntologyID().getOntologyIRI().get() + "#";
-            new VerifyOntology(reasoner, manager.getOWLDataFactory(), namespace).evaluate(Path.of(args[1]));
+            new VerifyOntology(reasoner, testReasoner, manager.getOWLDataFactory(), namespace).evaluate(Path.of(args[2]));
         } finally {
             reasoner.dispose();
+            testReasoner.dispose();
         }
     }
 }
