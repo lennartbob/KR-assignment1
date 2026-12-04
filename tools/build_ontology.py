@@ -247,6 +247,16 @@ def add_covering(node, class_iris):
     )
 
 
+def readable_names(tree, classes):
+    """Give the classes from the WebProtege baseline a normal name instead of the random id."""
+    renamed = {node.get(ABOUT): iri(name) for name, node in classes.items()
+               if not node.get(ABOUT).startswith(NS["ss"])}
+    for node in tree.iter():
+        for attribute in (ABOUT, RESOURCE):
+            if node.get(attribute) in renamed:
+                node.set(attribute, renamed[node.get(attribute)])
+
+
 def annotate(tree):
     """Add the documentation from data/descriptions.csv: an English comment and a Dutch label per term."""
     with (ROOT / "data" / "descriptions.csv").open(encoding="utf-8", newline="") as source:
@@ -637,6 +647,7 @@ def build(cq10_test=False):
         restriction("hasIngredient", "owl:allValuesFrom", allowed_source),
     ))
 
+    readable_names(tree, classes)
     annotate(tree)
     for prefix, namespace in NS.items():
         ET.register_namespace(prefix, namespace)

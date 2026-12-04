@@ -5,105 +5,105 @@
         <rdfs:comment xml:lang="en">Ontology for checking whether the dishes on a restaurant menu fit the allergies, intolerances and diets of a guest. It follows ingredients through every layer of a recipe.</rdfs:comment>
         <owl:versionInfo>1.0</owl:versionInfo>
     </owl:Ontology>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J">
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient">
         <rdfs:label xml:lang="en">Ingredient</rdfs:label>
         <rdfs:label xml:lang="nl">Ingrediënt</rdfs:label>
         <rdfs:comment xml:lang="en">Anything that can be part of a dish, from a raw product such as milk to a prepared one such as pesto.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R79WyztF9kwxhkni6cnrEoa">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R7jIokUFbSowyPMaS8yD7vt" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HotSpiciness">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SpicinessLevel" />
         <rdfs:label xml:lang="en">HotSpiciness</rdfs:label>
         <rdfs:label xml:lang="nl">Zeer pittig</rdfs:label>
         <rdfs:comment xml:lang="en">Spiciness level of a very spicy ingredient. One hot ingredient makes a dish spicy.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R79pvLO6Xov5mkS0VnKwDnw">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R7jIokUFbSowyPMaS8yD7vt" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#NoSpiciness">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SpicinessLevel" />
         <rdfs:label xml:lang="en">NoSpiciness</rdfs:label>
         <rdfs:label xml:lang="nl">Niet pittig</rdfs:label>
         <rdfs:comment xml:lang="en">Spiciness level of an ingredient that is not spicy at all.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R7UAHJZb2msTzSzqgtP49Yt">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/RCZpUlpZpMIsshWlKZeZLKG" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#PescatarianDiet">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet" />
         <rdfs:label xml:lang="en">PescatarianDiet</rdfs:label>
         <rdfs:label xml:lang="nl">Pescotarisch dieet</rdfs:label>
         <rdfs:comment xml:lang="en">Diet without meat, where fish is allowed.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R7jIokUFbSowyPMaS8yD7vt">
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SpicinessLevel">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing" />
         <rdfs:label xml:lang="en">SpicinessLevel</rdfs:label>
         <owl:equivalentClass>
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://webprotege.stanford.edu/R79WyztF9kwxhkni6cnrEoa" />
-                    <rdf:Description rdf:about="http://webprotege.stanford.edu/R79pvLO6Xov5mkS0VnKwDnw" />
-                    <rdf:Description rdf:about="http://webprotege.stanford.edu/R8Ivd89tGXueEQAoKdbbiCk" />
-                    <rdf:Description rdf:about="http://webprotege.stanford.edu/R96RBAJsikvKIG3hx0JM2rS" />
+                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HotSpiciness" />
+                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#NoSpiciness" />
+                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MediumSpiciness" />
+                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#LowSpiciness" />
                 </owl:unionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:label xml:lang="nl">Pittigheidsniveau</rdfs:label>
         <rdfs:comment xml:lang="en">How spicy an ingredient is. Every level is one of none, low, medium or hot.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R8Ivd89tGXueEQAoKdbbiCk">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R7jIokUFbSowyPMaS8yD7vt" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MediumSpiciness">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SpicinessLevel" />
         <rdfs:label xml:lang="en">MediumSpiciness</rdfs:label>
         <rdfs:label xml:lang="nl">Middelmatig pittig</rdfs:label>
         <rdfs:comment xml:lang="en">Spiciness level of a moderately spicy ingredient.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R8d3SwfyLbenM94EnD8lmRJ">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/RCZpUlpZpMIsshWlKZeZLKG" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#KosherDiet">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet" />
         <rdfs:label xml:lang="en">KosherDiet</rdfs:label>
         <rdfs:label xml:lang="nl">Koosjer dieet</rdfs:label>
         <rdfs:comment xml:lang="en">Diet that follows the kosher rules modelled here: no pork and no shellfish.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R96RBAJsikvKIG3hx0JM2rS">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R7jIokUFbSowyPMaS8yD7vt" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#LowSpiciness">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SpicinessLevel" />
         <rdfs:label xml:lang="en">LowSpiciness</rdfs:label>
         <rdfs:label xml:lang="nl">Licht pittig</rdfs:label>
         <rdfs:comment xml:lang="en">Spiciness level of a mildly spicy ingredient.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/R9Dh42JAiiUMEwf6ZPtRsrx">
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#LactoseIntolerance">
         <rdfs:label xml:lang="en">LactoseIntolerance</rdfs:label>
         <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Intolerance" />
         <rdfs:label xml:lang="nl">Lactose-intolerantie</rdfs:label>
         <rdfs:comment xml:lang="en">Intolerance to lactose, which is found in most dairy products.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/RBPDxSaFY0trAIHVBTEOTSb">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/RCZpUlpZpMIsshWlKZeZLKG" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VegetarianDiet">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet" />
         <rdfs:label xml:lang="en">VegetarianDiet</rdfs:label>
         <rdfs:label xml:lang="nl">Vegetarisch dieet</rdfs:label>
         <rdfs:comment xml:lang="en">Diet without meat, fish, shellfish and animal rennet.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj">
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer">
         <rdfs:label xml:lang="en">Customer</rdfs:label>
         <rdfs:label xml:lang="nl">Klant</rdfs:label>
         <rdfs:comment xml:lang="en">A guest of the restaurant who can have dietary restrictions.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/RC38H7N8KnIg9KQSTVDTZUI">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/RCZpUlpZpMIsshWlKZeZLKG" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HalalDiet">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet" />
         <rdfs:label xml:lang="en">HalalDiet</rdfs:label>
         <rdfs:label xml:lang="nl">Halal dieet</rdfs:label>
         <rdfs:comment xml:lang="en">Diet that follows the halal rule modelled here: no pork.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/RCZpUlpZpMIsshWlKZeZLKG">
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet">
         <rdfs:label xml:lang="en">Diet</rdfs:label>
         <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#DietaryRestriction" />
         <rdfs:label xml:lang="nl">Dieet</rdfs:label>
         <rdfs:comment xml:lang="en">A dietary restriction that is chosen for ethical, religious or lifestyle reasons.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/RDn5bycBXhIphmrKaDBV1vv">
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#NutAllergy">
         <rdfs:label xml:lang="en">NutAllergy</rdfs:label>
         <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Allergy" />
         <rdfs:label xml:lang="nl">Notenallergie</rdfs:label>
         <rdfs:comment xml:lang="en">Allergy to tree nuts such as pine nuts and cashews.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/RHzCESY0NIJ7qeYlrn1ITf">
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/RCZpUlpZpMIsshWlKZeZLKG" />
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VeganDiet">
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet" />
         <rdfs:label xml:lang="en">VeganDiet</rdfs:label>
         <rdfs:label xml:lang="nl">Veganistisch dieet</rdfs:label>
         <rdfs:comment xml:lang="en">Diet without any animal product: no meat, fish, shellfish, dairy, egg or animal rennet.</rdfs:comment>
     </owl:Class>
-    <owl:Class rdf:about="http://webprotege.stanford.edu/RX7CioRbP7COV8OCq84FEn">
+    <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Pizza">
         <rdfs:label xml:lang="en">Pizza</rdfs:label>
         <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Dish" />
         <rdfs:subClassOf>
@@ -126,7 +126,7 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://webprotege.stanford.edu/RCZpUlpZpMIsshWlKZeZLKG" />
+                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet" />
                     <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Allergy" />
                     <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Intolerance" />
                 </owl:unionOf>
@@ -279,37 +279,37 @@
     </owl:Class>
     <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#AnimalSourcedIngredient">
         <rdfs:label xml:lang="en">AnimalSourcedIngredient</rdfs:label>
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:label xml:lang="nl">Dierlijk ingrediënt</rdfs:label>
         <rdfs:comment xml:lang="en">An ingredient that comes from an animal, such as meat, fish, dairy or egg.</rdfs:comment>
     </owl:Class>
     <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#FoodComponent">
         <rdfs:label xml:lang="en">FoodComponent</rdfs:label>
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:label xml:lang="nl">Voedingsbestanddeel</rdfs:label>
         <rdfs:comment xml:lang="en">A substance inside an ingredient that matters for an intolerance, such as gluten or lactose.</rdfs:comment>
     </owl:Class>
     <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#FungalOrMicrobialIngredient">
         <rdfs:label xml:lang="en">FungalOrMicrobialIngredient</rdfs:label>
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:label xml:lang="nl">Ingrediënt van schimmels of micro-organismen</rdfs:label>
         <rdfs:comment xml:lang="en">An ingredient from fungi or microbes, such as mushrooms, yeast or microbial rennet.</rdfs:comment>
     </owl:Class>
     <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MineralIngredient">
         <rdfs:label xml:lang="en">MineralIngredient</rdfs:label>
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:label xml:lang="nl">Mineraal ingrediënt</rdfs:label>
         <rdfs:comment xml:lang="en">An ingredient that is not from a living source, such as salt or water.</rdfs:comment>
     </owl:Class>
     <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#PlantSourcedIngredient">
         <rdfs:label xml:lang="en">PlantSourcedIngredient</rdfs:label>
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:label xml:lang="nl">Plantaardig ingrediënt</rdfs:label>
         <rdfs:comment xml:lang="en">An ingredient that comes from a plant.</rdfs:comment>
     </owl:Class>
     <owl:Class rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#PreparedIngredient">
         <rdfs:label xml:lang="en">PreparedIngredient</rdfs:label>
-        <rdfs:subClassOf rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:subClassOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:label xml:lang="nl">Bereid ingrediënt</rdfs:label>
         <rdfs:comment xml:lang="en">An ingredient that is made from other ingredients before it goes into a dish, such as a sauce or a dough.</rdfs:comment>
     </owl:Class>
@@ -559,9 +559,9 @@
     </owl:AllDisjointClasses>
     <owl:AllDisjointClasses>
         <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/R7jIokUFbSowyPMaS8yD7vt" />
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SpicinessLevel" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Certification" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#DietaryRestriction" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Dish" />
@@ -570,22 +570,22 @@
     </owl:AllDisjointClasses>
     <owl:AllDisjointClasses>
         <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/RCZpUlpZpMIsshWlKZeZLKG" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Diet" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Allergy" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Intolerance" />
         </owl:members>
     </owl:AllDisjointClasses>
     <owl:AllDisjointClasses>
         <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/R79WyztF9kwxhkni6cnrEoa" />
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/R79pvLO6Xov5mkS0VnKwDnw" />
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/R8Ivd89tGXueEQAoKdbbiCk" />
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/R96RBAJsikvKIG3hx0JM2rS" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HotSpiciness" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#NoSpiciness" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MediumSpiciness" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#LowSpiciness" />
         </owl:members>
     </owl:AllDisjointClasses>
     <owl:AllDisjointClasses>
         <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://webprotege.stanford.edu/RX7CioRbP7COV8OCq84FEn" />
+            <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Pizza" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Burger" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Curry" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#NoodleDish" />
@@ -607,7 +607,7 @@
     </owl:AllDisjointClasses>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasIngredient">
         <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Dish" />
-        <rdfs:range rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:subPropertyOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#contains" />
         <rdfs:label xml:lang="en">hasIngredient</rdfs:label>
         <rdfs:label xml:lang="nl">heeft ingrediënt</rdfs:label>
@@ -615,7 +615,7 @@
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasBase">
         <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Dish" />
-        <rdfs:range rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:subPropertyOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasIngredient" />
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty" />
         <rdfs:label xml:lang="en">hasBase</rdfs:label>
@@ -623,8 +623,8 @@
         <rdfs:comment xml:lang="en">Links a dish to its base, such as the dough of a pizza. A dish has at most one base.</rdfs:comment>
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#madeFrom">
-        <rdfs:domain rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
-        <rdfs:range rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
+        <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:subPropertyOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasComponent" />
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty" />
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty" />
@@ -633,8 +633,8 @@
         <rdfs:comment xml:lang="en">Links an ingredient to an ingredient it is directly made from. Pesto is made from pine nuts.</rdfs:comment>
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasComponent">
-        <rdfs:domain rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
-        <rdfs:range rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
+        <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty" />
         <rdfs:label xml:lang="en">hasComponent</rdfs:label>
         <rdfs:label xml:lang="nl">heeft component</rdfs:label>
@@ -642,7 +642,7 @@
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#contains">
         <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Dish" />
-        <rdfs:range rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <owl:propertyChainAxiom rdf:parseType="Collection">
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#contains" />
             <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#madeFrom" />
@@ -652,7 +652,7 @@
         <rdfs:comment xml:lang="en">Links a dish to every ingredient in it, direct or hidden inside another ingredient.</rdfs:comment>
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#isContainedIn">
-        <rdfs:domain rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Dish" />
         <owl:inverseOf rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#contains" />
         <rdfs:label xml:lang="en">isContainedIn</rdfs:label>
@@ -660,7 +660,7 @@
         <rdfs:comment xml:lang="en">Links an ingredient to every dish that contains it. It is the inverse of contains.</rdfs:comment>
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#ingredientCategory">
-        <rdfs:domain rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#IngredientCategory" />
         <rdfs:label xml:lang="en">ingredientCategory</rdfs:label>
         <rdfs:label xml:lang="nl">ingrediëntcategorie</rdfs:label>
@@ -674,7 +674,7 @@
         <rdfs:comment xml:lang="en">Links a dietary restriction to an ingredient category that it does not allow.</rdfs:comment>
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasRestriction">
-        <rdfs:domain rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#DietaryRestriction" />
         <rdfs:label xml:lang="en">hasRestriction</rdfs:label>
         <rdfs:label xml:lang="nl">heeft beperking</rdfs:label>
@@ -688,15 +688,15 @@
         <rdfs:comment xml:lang="en">Links a dish to a dietary restriction that it breaks because of something it contains.</rdfs:comment>
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasCertification">
-        <rdfs:domain rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+        <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
         <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Certification" />
         <rdfs:label xml:lang="en">hasCertification</rdfs:label>
         <rdfs:label xml:lang="nl">heeft certificering</rdfs:label>
         <rdfs:comment xml:lang="en">Links an ingredient to a certification it holds.</rdfs:comment>
     </owl:ObjectProperty>
     <owl:ObjectProperty rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasSpiciness">
-        <rdfs:domain rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
-        <rdfs:range rdf:resource="http://webprotege.stanford.edu/R7jIokUFbSowyPMaS8yD7vt" />
+        <rdfs:domain rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
+        <rdfs:range rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SpicinessLevel" />
         <rdfs:label xml:lang="en">hasSpiciness</rdfs:label>
         <rdfs:label xml:lang="nl">heeft pittigheid</rdfs:label>
         <rdfs:comment xml:lang="en">Links an ingredient to its spiciness level.</rdfs:comment>
@@ -787,7 +787,7 @@
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Certification" />
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HotSpicinessLevel">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/R79WyztF9kwxhkni6cnrEoa" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HotSpiciness" />
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Anchovy">
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#FishProduct" />
@@ -2079,7 +2079,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MargheritaPizza">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RX7CioRbP7COV8OCq84FEn" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Pizza" />
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#CompleteRecipe" />
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MenuDish" />
         <ss:hasIngredient rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Basil" />
@@ -2220,7 +2220,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#PestoSpecialePizza">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RX7CioRbP7COV8OCq84FEn" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Pizza" />
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#CompleteRecipe" />
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MenuDish" />
         <ss:hasIngredient rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Mozzarella" />
@@ -2446,7 +2446,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#TonnoPizza">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RX7CioRbP7COV8OCq84FEn" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Pizza" />
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#CompleteRecipe" />
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MenuDish" />
         <ss:hasIngredient rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Onion" />
@@ -2500,7 +2500,7 @@
         <ss:hasBase rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Rice" />
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VeganGardenPizza">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RX7CioRbP7COV8OCq84FEn" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Pizza" />
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#CompleteRecipe" />
         <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#MenuDish" />
         <ss:hasIngredient rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Olive" />
@@ -2722,7 +2722,7 @@
         <rdfs:comment xml:lang="en">A complete recipe without gluten at any depth.</rdfs:comment>
     </owl:Class>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HalalDiet">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RC38H7N8KnIg9KQSTVDTZUI" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HalalDiet" />
         <rdfs:label xml:lang="en">HalalDiet restriction</rdfs:label>
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_Pork" />
     </owl:NamedIndividual>
@@ -2772,7 +2772,7 @@
         <rdfs:comment xml:lang="en">A complete recipe that contains nothing the halal diet forbids.</rdfs:comment>
     </owl:Class>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#KosherDiet">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/R8d3SwfyLbenM94EnD8lmRJ" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#KosherDiet" />
         <rdfs:label xml:lang="en">KosherDiet restriction</rdfs:label>
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_Crustacean" />
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_Pork" />
@@ -2902,7 +2902,7 @@
         <rdfs:comment xml:lang="en">A complete recipe that contains nothing the kosher diet forbids.</rdfs:comment>
     </owl:Class>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#LactoseIntolerance">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/R9Dh42JAiiUMEwf6ZPtRsrx" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#LactoseIntolerance" />
         <rdfs:label xml:lang="en">LactoseIntolerance restriction</rdfs:label>
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_Lactose" />
     </owl:NamedIndividual>
@@ -2952,7 +2952,7 @@
         <rdfs:comment xml:lang="en">A complete recipe without lactose at any depth.</rdfs:comment>
     </owl:Class>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#NutAllergy">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RDn5bycBXhIphmrKaDBV1vv" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#NutAllergy" />
         <rdfs:label xml:lang="en">NutAllergy restriction</rdfs:label>
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_Nut" />
     </owl:NamedIndividual>
@@ -3052,7 +3052,7 @@
         <rdfs:comment xml:lang="en">A complete recipe without peanuts at any depth.</rdfs:comment>
     </owl:Class>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#PescatarianDiet">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/R7UAHJZb2msTzSzqgtP49Yt" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#PescatarianDiet" />
         <rdfs:label xml:lang="en">PescatarianDiet restriction</rdfs:label>
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_Meat" />
     </owl:NamedIndividual>
@@ -3202,7 +3202,7 @@
         <rdfs:comment xml:lang="en">A complete recipe without soy at any depth.</rdfs:comment>
     </owl:Class>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VeganDiet">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RHzCESY0NIJ7qeYlrn1ITf" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VeganDiet" />
         <rdfs:label xml:lang="en">VeganDiet restriction</rdfs:label>
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_AnimalProduct" />
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_AnimalRennet" />
@@ -3305,7 +3305,7 @@
         <rdfs:comment xml:lang="en">A complete recipe that contains nothing a vegan diet forbids.</rdfs:comment>
     </owl:Class>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VegetarianDiet">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBPDxSaFY0trAIHVBTEOTSb" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VegetarianDiet" />
         <rdfs:label xml:lang="en">VegetarianDiet restriction</rdfs:label>
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_AnimalRennet" />
         <ss:forbids rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#category_Crustacean" />
@@ -3407,7 +3407,7 @@
         </owl:distinctMembers>
     </owl:AllDifferent>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#alex">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#EggAllergy" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#SoyAllergy" />
         <rdf:type>
@@ -3425,7 +3425,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#anna">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VeganDiet" />
         <rdf:type>
             <owl:Restriction>
@@ -3441,7 +3441,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#kim">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#PeanutAllergy" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#PescatarianDiet" />
         <rdf:type>
@@ -3459,7 +3459,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#lisa">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#GlutenIntolerance" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#VegetarianDiet" />
         <rdf:type>
@@ -3477,7 +3477,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#mia">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#LactoseIntolerance" />
         <rdf:type>
             <owl:Restriction>
@@ -3493,7 +3493,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#omar">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#HalalDiet" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#NutAllergy" />
         <rdf:type>
@@ -3511,7 +3511,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#robin">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#FishAllergy" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#ShellfishAllergy" />
         <rdf:type>
@@ -3529,7 +3529,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#sam">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <ss:hasRestriction rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#KosherDiet" />
         <rdf:type>
             <owl:Restriction>
@@ -3545,7 +3545,7 @@
         </rdf:type>
     </owl:NamedIndividual>
     <owl:NamedIndividual rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#tom">
-        <rdf:type rdf:resource="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+        <rdf:type rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
         <rdf:type>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasRestriction" />
@@ -3617,10 +3617,10 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#madeFrom" />
-                        <owl:someValuesFrom rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+                        <owl:someValuesFrom rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -3636,7 +3636,7 @@
                     <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#CompleteRecipe" />
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#contains" />
-                        <owl:someValuesFrom rdf:resource="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+                        <owl:someValuesFrom rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#contains" />
@@ -3682,10 +3682,10 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://webprotege.stanford.edu/R2L5lu9memTWv75NoXfj2J" />
+                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Ingredient" />
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#isContainedIn" />
-                        <owl:someValuesFrom rdf:resource="http://webprotege.stanford.edu/RX7CioRbP7COV8OCq84FEn" />
+                        <owl:someValuesFrom rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Pizza" />
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -3698,7 +3698,7 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj" />
+                    <rdf:Description rdf:about="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#Customer" />
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="urn:webprotege:ontology:24f24fb3-ac8e-4130-8e1c-8d5a4614a18e#hasRestriction" />
                         <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
