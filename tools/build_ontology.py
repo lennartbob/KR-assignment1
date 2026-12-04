@@ -246,7 +246,7 @@ def single_valued(rows, filename):
     return result
 
 
-def build():
+def build(cq10_test=False):
     direct = grouped(read_pairs("dish_ingredients.csv", ("dish", "ingredient")))
     bases = grouped(read_pairs("bases.csv", ("dish", "base")))
     parts = grouped(read_pairs("madefrom.csv", ("ingredient", "made_from")))
@@ -527,10 +527,11 @@ def build():
         restriction("contains", "owl:someValuesFrom",
                     restriction("hasSpiciness", "owl:hasValue", iri("HotSpicinessLevel"))),
     ))
-    add_class(tree, "VegetarianSalamiDish", definition=expression(
-        "owl:intersectionOf", reference(iri("VegetarianDish")),
-        restriction("hasIngredient", "owl:hasValue", iri("Salami")),
-    ))
+    if cq10_test:
+        add_class(tree, "VegetarianSalamiDish", definition=expression(
+            "owl:intersectionOf", reference(iri("VegetarianDish")),
+            restriction("hasIngredient", "owl:hasValue", iri("Salami")),
+        ))
 
     # Definitions that use the ingredient taxonomy and the constructs beyond ALC.
     # An ingredient with at least one stated component (existential restriction).
@@ -601,23 +602,31 @@ def build():
     return ET.tostring(tree, encoding="utf-8", xml_declaration=True) + b"\n"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Verify that code.rdf matches the inputs")
-    args = parser.parse_args()
-    destination = ROOT / "code.rdf"
-    data = build()
-    if args.check:
-        if not destination.exists() or destination.read_bytes() != data:
-            parser.exit(1, "code.rdf differs from the generated ontology\n")
-        return
-    with NamedTemporaryFile(dir=ROOT, delete=False) as temporary:
+def write(destination, data):
+    destination.parent.mkdir(exist_ok=True)
+    with NamedTemporaryFile(dir=destination.parent, delete=False) as temporary:
         temporary.write(data)
         staged = Path(temporary.name)
     try:
         os.replace(staged, destination)
     finally:
         staged.unlink(missing_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify that the generated files match the inputs")
+    args = parser.parse_args()
+    outputs = {
+        ROOT / "code.rdf": build(),
+        ROOT / "tests" / "cq10_vegetarian_salami.rdf": build(cq10_test=True),
+    }
+    for destination, data in outputs.items():
+        if args.check:
+            if not destination.exists() or destination.read_bytes() != data:
+                parser.exit(1, f"{destination.name} differs from the generated ontology\n")
+        else:
+            write(destination, data)
 
 
 if __name__ == "__main__":

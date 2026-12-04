@@ -8,10 +8,11 @@ It does not run the OWL 2 DL profile check: only verify_owl.py does that.
 import argparse
 from pathlib import Path
 
-from owlready2 import Nothing, default_world, get_ontology, sync_reasoner
+from owlready2 import Nothing, World, default_world, get_ontology, sync_reasoner
 
 
 ROOT = Path(__file__).resolve().parents[1]
+CQ10_TEST = ROOT / "tests" / "cq10_vegetarian_salami.rdf"
 COMPLIANCE_CLASSES = {
     "VeganDiet": "VeganDish",
     "VegetarianDiet": "VegetarianDish",
@@ -38,8 +39,19 @@ TAXONOMY_CLASSES = {
 }
 
 
+def cq10_unsatisfiable():
+    world = World()
+    test = world.get_ontology("file://" + CQ10_TEST.resolve().as_posix()).load()
+    with test:
+        sync_reasoner(world, debug=0)
+    found = {cls.name for cls in world.inconsistent_classes() if cls is not Nothing}
+    if found != {"VegetarianSalamiDish"}:
+        raise SystemExit(f"CQ10 test module: unexpected unsatisfiable classes: {sorted(found)}")
+    return {("VegetarianSalamiDish",)}
+
+
 def evaluate(ontology_path, output):
-    ontology = get_ontology(ontology_path.resolve().as_uri()).load()
+    ontology = get_ontology("file://" + ontology_path.resolve().as_posix()).load()
     with ontology:
         sync_reasoner(infer_property_values=True, debug=0)
 
@@ -64,10 +76,10 @@ def evaluate(ontology_path, output):
     restrictions = values("hasRestriction")
 
     unsatisfiable = {name(cls) for cls in default_world.inconsistent_classes() if cls is not Nothing}
-    if unsatisfiable != {"VegetarianSalamiDish"}:
-        raise SystemExit(f"Unexpected unsatisfiable classes: {sorted(unsatisfiable)}")
+    if unsatisfiable:
+        raise SystemExit(f"code.rdf should be coherent, but these classes are unsatisfiable: {sorted(unsatisfiable)}")
 
-    facts = {"unsatisfiable": {("VegetarianSalamiDish",)}}
+    facts = {"unsatisfiable": cq10_unsatisfiable()}
 
     def add(relation, *columns):
         facts.setdefault(relation, set()).add(columns)
