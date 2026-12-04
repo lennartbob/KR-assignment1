@@ -35,7 +35,6 @@ public class VerifyOntology {
         Map.entry("FishAllergy", "FishFreeDish")
     );
     
-    private static final String LEGACY_CUSTOMER = "http://webprotege.stanford.edu/RBm263Lg2Mmwf39Po96cwhj";
 
     private final OWLReasoner reasoner;
     private final OWLReasoner testReasoner;
@@ -76,7 +75,7 @@ public class VerifyOntology {
         Set<OWLNamedIndividual> dishes = instances(cls("Dish"));
         Set<OWLNamedIndividual> complete = instances(cls("CompleteRecipe"));
         Set<OWLNamedIndividual> spicy = instances(cls("SpicyDish"));
-        Set<OWLNamedIndividual> customers = instances(factory.getOWLClass(IRI.create(LEGACY_CUSTOMER)));
+        Set<OWLNamedIndividual> customers = instances(cls("Customer"));
         Map<String, Set<OWLNamedIndividual>> compliant = new HashMap<>();
         for (Map.Entry<String, String> entry : COMPLIANCE_CLASSES.entrySet()) {
             Set<OWLNamedIndividual> instances = instances(cls(entry.getValue()));
